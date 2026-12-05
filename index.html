@@ -417,7 +417,7 @@ function cdGrid(){
     <h3>${md(c.title)}</h3>
     <div class="meta">${c.lessons.length} bài · đã học ${p.d}</div><div class="bar"><i style="width:${p.p*100}%"></i></div></a>`; }).join('')}</div>`;
 }
-function firstUnfinished(){ const l = LESSONS.find(l => !ST.done[l.id]) || LESSONS[0]; return 'bai-' + l.id; }
+function firstUnfinished(){ const l = LESSONS.find(l => !ST.done[l.id]) || LESSONS[0]; return l ? 'bai-' + l.id : 'chuyen-de'; }
 function installBox(){
   return `<section class="band install" id="installBox" style="padding-top:0"><div class="wrap"><div class="blk" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
    <div style="flex:1 1 260px"><h2 style="margin:0 0 4px">Cài thành ứng dụng trên điện thoại</h2><div class="muted">Mở nhanh từ màn hình chính, dùng được cả khi không có mạng.</div></div>
@@ -993,7 +993,9 @@ async function uploadContent(file){
 /* ---------- render & events ---------- */
 function route(){ const h = (location.hash || '#home').slice(1); return h; }
 function render(){
-  const h = route(); drawNav(h); let html;
+  let h = route();
+  if (AUTH && AUTHSTATE === 'ok' && isAdmin() && !DATA.length && h !== 'quan-ly') { history.replaceState(null, '', '#quan-ly'); h = 'quan-ly'; }
+  drawNav(h); let html;
   if (AUTH && AUTHSTATE !== 'ok') html = viewAuth();
   else if (h === 'quan-ly') html = viewAdmin();
   else if (h.startsWith('cd-')) html = viewCd(h.slice(3));
