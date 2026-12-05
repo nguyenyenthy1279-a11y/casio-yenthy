@@ -1,0 +1,17 @@
+{
+  "name": "Casio cùng Cô Yến Thy – Tâm Trí Education",
+  "short_name": "Casio Yến Thy",
+  "description": "Học giải toán trên máy tính cầm tay Casio fx-880BTG: 14 chuyên đề, bài tập chấm tự động, công cụ kiểm tra đáp số.",
+  "lang": "vi",
+  "start_url": "./index.html#home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f3d2b",
+  "theme_color": "#0f3d2b",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
